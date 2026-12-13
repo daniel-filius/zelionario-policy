@@ -1,6 +1,6 @@
 # Política de Privacidade — Zé-lionário
 
-**Última atualização:** 5 de maio de 2026
+**Última atualização:** 13 de dezembro de 2026
 **Controlador:** Daniel Filho (`danielfilho8@gmail.com`)
 **Aplicativo:** Zé-lionário (`br.com.zelionario.game`)
 
@@ -19,30 +19,39 @@ Caso você opte por **conectar uma conta Google** dentro do App (Configurações
 - Nome e foto de perfil públicos.
 - ID Google.
 
-Esses dados são usados exclusivamente para autenticação e sincronização do save entre dispositivos. Você pode desconectar a qualquer momento (Configurações → Conta → Sair).
+Esses dados são usados para autenticação, sincronização do save entre dispositivos e, no caso do **nome de perfil**, para identificar você no ranking (ver 1.4). Seu e-mail e sua foto **nunca** são exibidos a outros jogadores. Você pode desconectar a qualquer momento (Configurações → Conta → Sair).
 
 ### 1.3 Dados de progresso do jogo
 Armazenamos seu progresso de jogo (cash, fontes de renda, conquistas, prestige, configurações) em:
 - **Localmente:** banco de dados Hive no seu dispositivo.
 - **Nuvem (Firebase Firestore):** vinculado ao seu UID, somente para permitir sincronização entre dispositivos.
 
-### 1.4 Dados de uso e analytics
-Utilizamos **Firebase Analytics** para coletar dados anônimos sobre o uso do App:
+### 1.4 Ranking público
+O ranking é **opcional**: você só aparece nele se conectar uma conta Google. Nesse caso, ficam **visíveis para todos os jogadores**:
+- O nome de perfil da sua conta Google.
+- Seu progresso no jogo: tier atual, número de recomeços ("Outra Vida") e total ganho.
+
+Quem joga sem conectar conta Google não é publicado no ranking. Para sair dele, desconecte a conta (Configurações → Conta → Sair), resete o progresso ou exclua sua conta (seção 6).
+
+### 1.5 Dados de uso e analytics
+Utilizamos **Firebase Analytics** para coletar dados sobre o uso do App:
 - Eventos do jogo (compra de tier, prestige, ads vistos, conquistas desbloqueadas).
 - Tempo de sessão, telas acessadas.
 - Tipo e modelo do dispositivo, versão do sistema operacional.
 - Idioma e país (aproximado).
 
-Esses dados são **agregados e anônimos**, não permitem identificação pessoal direta, e servem para melhorarmos a experiência do App.
+Esses dados são **pseudonimizados**: ficam associados ao seu UID, não ao seu nome ou e-mail. Analisamos apenas de forma agregada, para melhorar a experiência do App.
 
-### 1.5 Dados de publicidade
+### 1.6 Dados de publicidade
 O App exibe anúncios via **Google AdMob**, que pode coletar:
 - Identificador de Publicidade do Android (Advertising ID).
 - Dados aproximados de localização (baseados em IP).
 
 A AdMob possui sua própria política: <https://policies.google.com/technologies/ads>. Você pode redefinir ou desativar o Advertising ID nas configurações do seu dispositivo Android (Configurações → Google → Anúncios).
 
-### 1.6 Dados de compras
+Se você está no Espaço Econômico Europeu, Reino Unido ou Suíça, o App pede seu consentimento antes de exibir anúncios. Você pode rever essa escolha a qualquer momento em Configurações → Privacidade dos anúncios.
+
+### 1.7 Dados de compras
 Compras dentro do App (IAP) são processadas pelo **Google Play Billing**. Nós **não armazenamos** dados de cartão de crédito ou método de pagamento. Apenas registramos:
 - Identificador da compra (token).
 - SKU do produto adquirido.
@@ -56,10 +65,11 @@ Compras dentro do App (IAP) são processadas pelo **Google Play Billing**. Nós 
 |---|---|
 | Autenticar e identificar você no jogo | UID anônimo, conta Google (se conectada) |
 | Sincronizar progresso entre dispositivos | UID, dados de progresso |
+| Exibir o ranking público (opcional) | Nome de perfil Google, progresso resumido |
 | Personalizar experiência (modo noturno, volume) | Configurações locais |
 | Exibir anúncios relevantes | Advertising ID (gerenciado pela AdMob) |
 | Validar e entregar compras dentro do app | Token de compra, SKU |
-| Melhorar o App (analytics agregado) | Eventos de uso anonimizados |
+| Melhorar o App (analytics agregado) | Eventos de uso pseudonimizados |
 | Detectar e prevenir fraudes | Logs de autenticação |
 
 **Não usamos seus dados para:**
@@ -86,7 +96,8 @@ Não compartilhamos dados com terceiros não listados acima.
 ## 4. Retenção e exclusão
 
 - **Dados locais:** ficam no seu dispositivo enquanto o App estiver instalado. São apagados ao desinstalar.
-- **Dados na nuvem:** ficam vinculados ao seu UID enquanto sua conta existir. Você pode solicitar a exclusão a qualquer momento (ver seção 6).
+- **Dados na nuvem:** ficam vinculados ao seu UID enquanto sua conta existir. Você pode excluí-los a qualquer momento (ver seção 6).
+- **Entrada no ranking:** fica visível enquanto sua conta Google estiver conectada. É removida ao desconectar a conta, resetar o progresso ou excluir a conta.
 - **Logs de analytics:** retidos por até 14 meses, conforme padrão do Firebase Analytics.
 
 ---
@@ -111,7 +122,9 @@ Você tem direito a:
 - **Portabilidade** dos dados a outro fornecedor.
 - **Revogar consentimento** a qualquer momento.
 
-Para exercer qualquer direito, envie um e-mail para **danielfilho8@gmail.com** com o assunto `[Zé-lionário] Solicitação LGPD` e descreva o pedido. Responderemos em até 15 dias.
+**Excluir conta e dados:** você pode fazer isso direto no App, em Configurações → Conta → Excluir conta e dados. A exclusão é imediata. Também é possível pedir por e-mail — veja [Exclusão de Conta](account_deletion).
+
+Para exercer qualquer outro direito, envie um e-mail para **danielfilho8@gmail.com** com o assunto `[Zé-lionário] Solicitação LGPD` e descreva o pedido. Responderemos em até 15 dias.
 
 ---
 
@@ -125,9 +138,7 @@ O App **não é direcionado a menores de 13 anos**. Não coletamos intencionalme
 
 Podemos atualizar esta política a qualquer momento. Mudanças significativas serão comunicadas dentro do App. A versão mais atual estará sempre disponível em:
 
-`https://daniel-filius.github.io/zelionario-policy/`
-
-(O link acima será atualizado após a publicação do GitHub Pages.)
+<https://daniel-filius.github.io/zelionario-policy/>
 
 ---
 
